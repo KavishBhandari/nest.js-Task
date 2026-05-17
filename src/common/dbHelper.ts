@@ -1,6 +1,5 @@
 import { Model, UpdateQuery, QueryOptions, Types } from 'mongoose';
 
-// ✅ defined outside class
 type MongoFilter<T> = {
   [P in keyof T]?: T[P];
 } & {
@@ -22,7 +21,7 @@ class DbHelper {
 
   getData = async <T>(
     model: Model<T>,
-    filter: MongoFilter<T>,          // ✅ replaces Partial<T>
+    filter: MongoFilter<T>,          
     options: QueryOptions = {},
     findOne: boolean = true,
   ) => {
@@ -33,7 +32,7 @@ class DbHelper {
 
   updateData = async <T>(
     model: Model<T>,
-    filter: MongoFilter<T>,          // ✅ replaces Partial<T>
+    filter: MongoFilter<T>,          
     data: UpdateQuery<T>,
     updateMany: boolean = false,
   ) => {
@@ -44,7 +43,7 @@ class DbHelper {
 
   deleteData = async <T>(
     model: Model<T>,
-    filter: MongoFilter<T>,          // ✅ replaces Partial<T>
+    filter: MongoFilter<T>,          
     deleteMany: boolean = false
   ) => {
     return deleteMany ?
